@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Verma 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  min-height:100vh;
+  overflow-x:hidden;
+  text-align:center;
+  color:#333;
+}
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  color:rgba(255,255,255,0.3);
+  animation: float 10s linear infinite;
+}
+
+@keyframes float{
+  from{ transform:translateY(100vh) rotate(0deg);}
+  to{ transform:translateY(-10vh) rotate(360deg);}
+}
+
+/* Container */
+.container{
+  max-width:400px;
+  margin:auto;
+  padding:20px;
+}
+
+/* Header */
+h1{
+  font-size:40px;
+  margin-top:20px;
+}
+
+.location{
+  margin:10px 0;
+  opacity:0.8;
+}
+
+.tagline{
+  font-style:italic;
+  margin-bottom:20px;
+}
+
+/* Carousel */
+.carousel{
+  position:relative;
+  width:100%;
+  height:500px;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.carousel img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+
+.carousel img.active{
+  display:block;
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:white;
+  border:none;
+  padding:10px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.arrow.left{ left:10px;}
+.arrow.right{ right:10px;}
+
+/* Buttons */
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.like{
+  background:#ff4d6d;
+  color:white;
+}
+
+.like:hover{
+  transform:scale(1.1);
+}
+
+.reject{
+  background:#333;
+  color:white;
+  position:relative;
+}
+
+/* Sections */
+.section{
+  margin-top:40px;
+}
+
+.section h2{
+  margin-bottom:15px;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  margin:8px 0;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+}
+
+footer{
+  margin:50px 0 20px;
+  opacity:0.6;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Ashish Verma ❤️</h1>
+<div class="location">19 · Lucknow</div>
+<p class="tagline">"Thoda thoda pyaar hua tumse..."</p>
+
+<!-- Carousel -->
+<div class="carousel">
+  <img src="ashish.png.jpeg" class="active">
+  <img src="ashish2.png">
+  <img src="ashish3.jpeg">
+  <img src="ashish4.jpeg">
+
+  <button class="arrow left" onclick="prevPhoto()">❮</button>
+  <button class="arrow right" onclick="nextPhoto()">❯</button>
+</div>
+
+<button class="like" onclick="likeProfile()">Swipe Right 💘</button>
+<br>
+<button class="reject" id="rejectBtn">Reject ❌</button>
+
+<!-- Qualities -->
+<div class="section">
+<h2>✨ What Makes Me, Me</h2>
+<div class="card">Good Listener 👂</div>
+<div class="card">Loves Cooking 🍳</div>
+<div class="card">Morning Bird ☀️</div>
+<div class="card">Professional Overthinker 🧠</div>
+<div class="card">Over Caring 💕</div>
+</div>
+
+<!-- Looking For -->
+<div class="section">
+<h2>💌 What I'm Looking For</h2>
+<div class="card">
+Someone who understands silence, appreciates small gestures, and isn't afraid to be real.
+</div>
+</div>
+
+<!-- Green & Red Flags -->
+<div class="section">
+<h2>🚩 Flag Check</h2>
+<div class="card">🟢 Will cook at 2AM</div>
+<div class="card">🟢 Remembers little things</div>
+<div class="card">🔴 Sends 47 good morning texts</div>
+</div>
+
+<!-- Song -->
+<div class="section">
+<h2>🎵 My Song</h2>
+<iframe style="border-radius:12px" 
+src="https://open.spotify.com/embed/track/4UPOjRscemBJRNm0RIHYGE"
+width="100%" height="152" frameBorder="0" allowfullscreen></iframe>
+</div>
+
+<!-- Secret Button -->
+<button onclick="openPopup()">Open Secret 💌</button>
+
+<footer>
+Made with 💕 and overthinking<br>
+© 2026 Ashish Verma
+</footer>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>So... will you be my Valentine? 💕</h2>
+    <button onclick="closePopup()">Yes</button>
+  </div>
+</div>
+
+<script>
+
+/* Floating hearts */
+for(let i=0;i<15;i++){
+  let heart=document.createElement("div");
+  heart.innerHTML="❤️";
+  heart.classList.add("heart");
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.animationDuration=(5+Math.random()*10)+"s";
+  document.body.appendChild(heart);
+}
+
+/* Carousel */
+let index=0;
+const images=document.querySelectorAll(".carousel img");
+
+function showPhoto(){
+  images.forEach(img=>img.classList.remove("active"));
+  images[index].classList.add("active");
+}
+
+function nextPhoto(){
+  index=(index+1)%images.length;
+  showPhoto();
+}
+
+function prevPhoto(){
+  index=(index-1+images.length)%images.length;
+  showPhoto();
+}
+
+setInterval(nextPhoto,4000);
+
+/* Like */
+function likeProfile(){
+  alert("Date is fixed with Ashish! 💕");
+}
+
+/* Reject Button Runs Away */
+const rejectBtn=document.getElementById("rejectBtn");
+
+rejectBtn.addEventListener("mouseover",()=>{
+  rejectBtn.style.position="absolute";
+  rejectBtn.style.left=Math.random()*250+"px";
+  rejectBtn.style.top=Math.random()*500+"px";
+});
+
+/* Popup */
+function openPopup(){
+  document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
